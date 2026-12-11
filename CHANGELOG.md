@@ -1,5 +1,10 @@
 # KetraTerm IntelliJ Plugin Changelog
 
+## [Unreleased] - 2026-11-18
+
+- Applications using Win32 keyboard reporting receive Escape as a separate keystroke.
+- The keypad decimal key types the separator for the active keyboard layout.
+
 ## [1.0.1] - 2026-11-18
 
 - Updated the terminal libraries to the stable KetraTerm 1.0.0 release.
