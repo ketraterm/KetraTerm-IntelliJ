@@ -447,7 +447,7 @@ internal class KetraTermTerminalPane private constructor(
             val shortcutControllerRef = arrayOfNulls<KetraTermTerminalShortcutController>(1)
             val paneRef = arrayOfNulls<KetraTermTerminalPane>(1)
             val terminal =
-                SwingTerminal(
+                IntellijSwingTerminal(
                     settingsProvider = {
                         settingsProvider.currentSettings().copy { draft ->
                             draft.osc8HyperlinkPresentation = intellijOsc8HyperlinkPresentation()

@@ -78,10 +78,9 @@ dependencies {
         exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
         exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core-jvm")
     }
-    implementation("io.github.ketraterm:ketraterm-ui-swing:$ketratermVersion") {
-        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core")
-        exclude(group = "org.jetbrains.kotlinx", module = "kotlinx-coroutines-core-jvm")
-    }
+    // Local fork jar: SwingTerminal is open so the IntelliJ subclass can implement
+    // KeyboardAwareFocusOwner (keeps terminal key chords away from IDE keymap actions).
+    implementation(files("libs/ketraterm-ui-swing-1.0.3-open.jar"))
     implementation("io.github.ketraterm:ketraterm-workspace:$ketratermVersion") {
         exclude(group = "org.jetbrains.pty4j", module = "pty4j")
         exclude(group = "net.java.dev.jna", module = "jna")
