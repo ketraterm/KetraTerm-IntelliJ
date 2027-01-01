@@ -69,6 +69,7 @@ internal class KetraTermTerminalShortcutController(
      * the shell.
      */
     fun handleKeyPressed(event: KeyEvent): Boolean {
+        if (io.github.ketraterm.compat.KetraTermImagePaste.handle(this, event)) return true
         if (event.keyCode == KeyEvent.VK_ESCAPE && pane.clipboardReadPrompt.dismiss()) return true
         val keyStroke = KeyStroke.getKeyStroke(event.keyCode, event.modifiersEx and RELEVANT_MODIFIERS)
         val keymap = KeymapManager.getInstance().activeKeymap

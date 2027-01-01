@@ -26,7 +26,6 @@
     <depends>com.intellij.modules.platform</depends>
     <depends>com.intellij.modules.lang</depends>
     <depends>Git4Idea</depends>
-    <depends>org.jetbrains.plugins.gradle</depends>
 
     <resource-bundle>messages.MyMessageBundle</resource-bundle>
 
@@ -62,18 +61,12 @@
     <actions>
         <action id="KetraTerm.Terminal.CopySelection"
                 class="io.github.ketraterm.intellij.ui.KetraTermCopySelectionAction">
-            <keyboard-shortcut keymap="$default" first-keystroke="control C"/>
-            <keyboard-shortcut keymap="Mac OS X" first-keystroke="control C" remove="true"/>
-            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="control C" remove="true"/>
             <keyboard-shortcut keymap="Mac OS X" first-keystroke="meta C"/>
             <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta C"/>
         </action>
 
         <action id="KetraTerm.Terminal.PasteClipboard"
                 class="io.github.ketraterm.intellij.ui.KetraTermPasteClipboardAction">
-            <keyboard-shortcut keymap="$default" first-keystroke="control V"/>
-            <keyboard-shortcut keymap="Mac OS X" first-keystroke="control V" remove="true"/>
-            <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="control V" remove="true"/>
             <keyboard-shortcut keymap="Mac OS X" first-keystroke="meta V"/>
             <keyboard-shortcut keymap="Mac OS X 10.5+" first-keystroke="meta V"/>
         </action>
@@ -156,5 +149,10 @@
             <keyboard-shortcut keymap="$default" first-keystroke="alt R"/>
         </action>
     </actions>
+
+    <projectListeners>
+        <listener class="io.github.ketraterm.compat.KetraTermStartupHider"
+                  topic="com.intellij.openapi.project.ProjectManagerListener"/>
+    </projectListeners>
 
 </idea-plugin>

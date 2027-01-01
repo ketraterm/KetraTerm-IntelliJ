@@ -162,8 +162,9 @@ internal class KetraTermTerminalPane private constructor(
      * @param action host-owned terminal pane action.
      * @return `true` when the action was handled by this pane.
      */
-    fun performTerminalAction(action: SwingTerminalHostAction): Boolean =
-        when (action) {
+    fun performTerminalAction(action: SwingTerminalHostAction): Boolean {
+        if (io.github.ketraterm.compat.KetraTermImagePaste.handleAction(this, action)) return true
+        return when (action) {
             SwingTerminalHostAction.COPY_SELECTION -> terminal.copySelectionToClipboard()
             SwingTerminalHostAction.PASTE_CLIPBOARD -> terminal.pasteClipboardText()
             SwingTerminalHostAction.SELECT_ALL -> terminal.selectAll()
@@ -181,6 +182,7 @@ internal class KetraTermTerminalPane private constructor(
                 true
             }
         }
+    }
 
     private fun requestShellSuggestions(): Boolean {
         if (!isTerminalActionEnabled(SwingTerminalHostAction.REQUEST_SUGGESTIONS)) return false
@@ -445,7 +447,7 @@ internal class KetraTermTerminalPane private constructor(
             val shortcutControllerRef = arrayOfNulls<KetraTermTerminalShortcutController>(1)
             val paneRef = arrayOfNulls<KetraTermTerminalPane>(1)
             val terminal =
-                SwingTerminal(
+                IntellijSwingTerminal(
                     settingsProvider = {
                         settingsProvider.currentSettings().copy { draft ->
                             draft.osc8HyperlinkPresentation = intellijOsc8HyperlinkPresentation()
